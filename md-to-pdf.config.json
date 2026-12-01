@@ -1,0 +1,10 @@
+{
+  "stylesheet": [],
+  "css": "@import url('style.css');",
+  "document_title": "Md Abdul Aziz Zisan - Resume",
+  "pdf_options": {
+    "format": "Letter",
+    "margin": { "top": "0.94cm", "bottom": "0.94cm", "left": "0", "right": "0" },
+    "printBackground": true
+  }
+}

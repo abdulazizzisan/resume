@@ -1,0 +1,236 @@
+/*
+ * Mirrors the original LaTeX class (resume-openfont.cls + font-color.sty):
+ *   page      Letter, 0.94cm top/bottom (md-to-pdf.config.json), 1cm left/right (body padding)
+ *   body      Lato Light, #2b2b2b; bold = Lato Regular
+ *   headings  #6a6a6a, sub-headings #333333
+ */
+@import url("node_modules/@fortawesome/fontawesome-free/css/all.min.css");
+
+@font-face { font-family: "Lato Hairline"; src: url("fonts/Lato-Hairline.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 300; src: url("fonts/Lato-Light.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 400; src: url("fonts/Lato-Regular.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("fonts/Lato-Black.ttf"); }
+@font-face { font-family: "Raleway"; font-weight: 500; src: url("fonts/Raleway-Medium.otf"); }
+
+:root {
+  --primary: #2b2b2b;
+  --headings: #6a6a6a;
+  --subheadings: #333333;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Left/right page margins live here (not in pdf_options) so the
+   full-width rule under the header can reach the paper edges. */
+body { padding: 0 1cm; }
+
+body {
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: 10pt;
+  line-height: 12pt;
+  color: var(--primary);
+  -webkit-print-color-adjust: exact;
+}
+
+strong, b { font-weight: 400; }
+
+a { color: inherit; text-decoration: none; }
+
+p, ul { margin: 0; }
+
+/* ---------- Name + contact line ---------- */
+
+h1 {
+  margin: 0;
+  font-family: "Lato Hairline", "Lato", sans-serif;
+  font-weight: 100;
+  font-size: 40pt;
+  line-height: 27.6pt;
+  text-align: center;
+  color: #000;
+}
+
+h1 a {
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  text-decoration: underline;
+  text-decoration-thickness: 0.4pt;
+  text-underline-offset: 7.6pt;
+}
+
+h1 + p {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 11pt;
+  line-height: 14pt;
+  text-align: center;
+  color: var(--headings);
+  margin-top: 13.4pt;
+}
+
+hr {
+  border: 0;
+  border-top: 0.4pt solid var(--headings);
+  margin: 8.7pt -1cm 10pt;   /* full paper width, like \rule{\paperwidth} */
+}
+
+/* ---------- Section titles ---------- */
+
+h2 {
+  margin: 0;
+  font-weight: 300;
+  font-size: 16pt;
+  line-height: 24pt;
+  text-transform: uppercase;
+  color: var(--headings);
+}
+
+/* ---------- Skills (list whose items start with a bold label) ---------- */
+
+ul:has(> li > strong:first-child) {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5pt;
+}
+
+ul:has(> li > strong:first-child) + h2 { margin-top: 1.5pt; }
+
+ul:has(> li > strong:first-child) > li {
+  display: flex;
+  align-items: baseline;
+}
+
+ul:has(> li > strong:first-child) > li > strong {
+  flex: none;
+  margin-right: 0.5em;
+}
+
+ul:has(> li > strong:first-child) > li > span {
+  flex: none;
+  width: 86%;          /* \parbox[t]{0.85\textwidth}; +1% because TeX can squeeze spaces */
+}
+
+.latex { font-weight: 300; letter-spacing: -0.02em; }
+.latex sup { font-size: 0.72em; vertical-align: 0.28em; margin-left: -0.36em; margin-right: -0.15em; line-height: 0; text-transform: uppercase; }
+.latex sub { vertical-align: -0.22em; margin-right: -0.12em; text-transform: uppercase; line-height: 0; font-size: 1em; }
+
+/* After the first entry heading the LaTeX class leaves the size at 11pt/13pt */
+h3 ~ p, h3 ~ ul, h3 ~ div {
+  font-size: 11pt;
+  line-height: 12.95pt;
+}
+
+/* ---------- Entry headings (jobs, projects, education, achievements) ---------- */
+
+h3 {
+  margin: 4.5pt 0 0;
+  font-weight: 900;
+  font-size: 12pt;
+  line-height: 13pt;
+  color: var(--subheadings);
+  text-transform: uppercase;
+  display: flex;
+  align-items: baseline;
+}
+
+h2 + h3 { margin-top: 0; }
+
+.role, .stack, .school, .meta {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 11pt;
+  text-transform: none;
+}
+
+.role, .stack, .school {
+  font-variant: small-caps;
+  color: var(--subheadings);
+}
+
+.role { margin-left: 0.27em; }
+
+.meta {
+  margin-left: auto;
+  color: var(--headings);
+}
+
+.meta sup { font-size: 0.7em; line-height: 0; vertical-align: 0.5em; }
+
+h3 sup em { font-family: "Latin Modern Math", "Cambria Math", serif; font-weight: 400; }
+
+/* Education: degree is not upper-cased, school on its own line */
+h3:has(+ .school) { text-transform: none; }
+
+.school {
+  font-size: 11pt;
+  line-height: 13pt;
+}
+
+/* Achievements: extra gap between consecutive headings (\sectionsep) */
+h3 + h3 { margin-top: 2.8pt; }
+
+/* A job heading directly follows the previous job's bullets */
+ul + h3 { margin-top: -0.5pt; }
+
+/* ---------- Work experience bullets ---------- */
+
+h3:has(.role) + ul {
+  list-style: none;
+  padding-left: 25pt;
+  margin-top: 3.3pt;
+}
+
+h3:has(.role) + ul > li { position: relative; }
+
+h3:has(.role) + ul > li + li { margin-top: 2.55pt; }
+
+h3:has(.role) + ul > li::before {
+  content: "•";
+  position: absolute;
+  left: -11.4pt;
+}
+
+/* ---------- Projects ----------
+ * LaTeX puts the name, an \hfill, then the tech stack in one paragraph:
+ * the first line is pushed to the right, following lines start at the margin. */
+
+h3:has(.stack) {
+  display: block;
+  text-align: right;
+  text-align-last: left;
+  line-height: 12.4pt;
+}
+
+ul + h3:has(.stack) { margin-top: 7.5pt; }
+h2 + h3:has(.stack) { margin-top: 1.4pt; }
+
+h3:has(.stack) > a:first-child {
+  float: left;
+  margin-right: 0.3em;
+}
+
+h3:has(.stack) i { margin-right: 0.08em; }
+h3 .fa-external-link-alt { margin-left: 0.12em; }   /* \, before the icon */
+
+h3:has(.stack) + p + ul {
+  list-style: none;
+  padding: 0;
+}
+
+h3:has(.stack) + p + ul > li {
+  padding-left: 11pt;
+  text-indent: -11pt;   /* \hangindent=1em */
+}
+
+h3:has(.stack) + p + ul > li::before {
+  content: "-\2009";
+}
+
+/* Space before every section title except the first (\sectionsep + titlesec) */
+ul + h2 { margin-top: 10.1pt; }
+div + h2 { margin-top: 10.9pt; }
+p + h2 { margin-top: 3.6pt; }

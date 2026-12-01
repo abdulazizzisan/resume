@@ -1,0 +1,15 @@
+{
+  "name": "resume",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Resume written in Markdown, rendered to PDF with md-to-pdf",
+  "scripts": {
+    "build": "md-to-pdf --config-file md-to-pdf.config.json resume.md",
+    "watch": "md-to-pdf --config-file md-to-pdf.config.json --watch resume.md",
+    "html": "md-to-pdf --config-file md-to-pdf.config.json --as-html resume.md"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "5.15.4",
+    "md-to-pdf": "^5.2.5"
+  }
+}
