@@ -6,11 +6,13 @@ fonts (Lato, Lato Hairline, Raleway), colours, Letter page size, margins, font s
 and spacing.
 
 ```
-resume.md               ← the content (edit this)
-style.css               ← the look (fonts, colours, spacing)
-md-to-pdf.config.json   ← page size, margins, PDF title
+resume.md               ← the default resume (edit this)
+resumes/backend.md      ← backend-focused variant
+resumes/devops.md       ← DevOps-focused variant
+style.css               ← the look (fonts, colours, spacing), shared by all resumes
+md-to-pdf.config.json   ← page size, margins, default PDF title
 fonts/                  ← Lato + Raleway font files used by style.css
-resume.pdf              ← generated output
+*.pdf                   ← generated next to each .md file
 ```
 
 ## Building the PDF
@@ -29,17 +31,42 @@ npm run build
 
 Other scripts:
 
-| Command          | What it does                                                    |
-| ---------------- | --------------------------------------------------------------- |
-| `npm run build`  | Generate `resume.pdf` once                                      |
-| `npm run watch`  | Rebuild `resume.pdf` every time `resume.md` changes             |
-| `npm run html`   | Generate `resume.html` instead (handy for tweaking CSS in a browser) |
+| Command                 | What it does                                               |
+| ----------------------- | ---------------------------------------------------------- |
+| `npm run build`         | Generate the default `resume.pdf`                          |
+| `npm run build:backend` | Generate `resumes/backend.pdf`                             |
+| `npm run build:devops`  | Generate `resumes/devops.pdf`                              |
+| `npm run build:all`     | Generate all three PDFs                                    |
+| `npm run watch`         | Rebuild `resume.pdf` on every save (`watch:backend` / `watch:devops` for the variants) |
+| `npm run html`          | Generate `resume.html` instead (handy for tweaking CSS in a browser) |
 
-Without npm scripts, the equivalent command is:
+Without npm scripts, the equivalent command is (run it from the project root):
 
 ```bash
 npx md-to-pdf --config-file md-to-pdf.config.json resume.md
 ```
+
+## Multiple resumes
+
+`resume.md` is the default. Role-specific variants live in `resumes/` and share the
+same `style.css`, fonts and page settings, so they always look identical; only the
+content differs. Each variant started as a copy of `resume.md`. Tailor it by
+rewording the summary, reordering skills, and picking the projects that fit the role.
+
+To add another variant (e.g. `resumes/fullstack.md`):
+
+1. Copy an existing resume: `cp resume.md resumes/fullstack.md`
+2. Add a script to `package.json`, and add it to `build:all`:
+   ```json
+   "build:fullstack": "md-to-pdf --config-file md-to-pdf.config.json --document-title 'Md Abdul Aziz Zisan - Full Stack Resume' resumes/fullstack.md"
+   ```
+
+Notes:
+
+- Always build from the project root (npm scripts do this for you). Shared files are
+  served from there, which is why the config imports `/style.css` with a leading slash.
+- Content such as job titles and dates is duplicated across the resumes. When
+  it changes, update every file (`grep -rn "Nov 2025" resume.md resumes/` helps).
 
 ### Using an already-installed Chrome
 

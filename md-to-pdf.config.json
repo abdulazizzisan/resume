@@ -1,6 +1,6 @@
 {
   "stylesheet": [],
-  "css": "@import url('style.css');",
+  "css": "@import url('/style.css');",
   "document_title": "Md Abdul Aziz Zisan - Resume",
   "pdf_options": {
     "format": "Letter",

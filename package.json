@@ -5,7 +5,12 @@
   "description": "Resume written in Markdown, rendered to PDF with md-to-pdf",
   "scripts": {
     "build": "md-to-pdf --config-file md-to-pdf.config.json resume.md",
+    "build:backend": "md-to-pdf --config-file md-to-pdf.config.json --document-title 'Md Abdul Aziz Zisan - Backend Resume' resumes/backend.md",
+    "build:devops": "md-to-pdf --config-file md-to-pdf.config.json --document-title 'Md Abdul Aziz Zisan - DevOps Resume' resumes/devops.md",
+    "build:all": "npm run build && npm run build:backend && npm run build:devops",
     "watch": "md-to-pdf --config-file md-to-pdf.config.json --watch resume.md",
+    "watch:backend": "md-to-pdf --config-file md-to-pdf.config.json --document-title 'Md Abdul Aziz Zisan - Backend Resume' --watch resumes/backend.md",
+    "watch:devops": "md-to-pdf --config-file md-to-pdf.config.json --document-title 'Md Abdul Aziz Zisan - DevOps Resume' --watch resumes/devops.md",
     "html": "md-to-pdf --config-file md-to-pdf.config.json --as-html resume.md"
   },
   "devDependencies": {
